@@ -247,3 +247,7 @@ Eight assistant-constructed post-implementation cases cover start/skip/peer clos
 Added verify command for existing83 unit tests, overview freshness, typechecked build, two label/site witnesses and eight saved trace fixtures. Uses node executable/root cwd, stops on first failure, and does not regenerate saved experiment records. CI shares it and keeps legacy sensitivity generation separate. Implementation/QA assisted; no UI/core changes or new field results.
 
 All5 stages passed locally. Intentionally mismatching the README fingerprint caused stage2 failure and stages3–5 did not run; original README restored and freshness passed. Tracked experiment files remained unchanged. No redundant orchestration unit test added.
+
+### Project overview review — 2026-11-24
+
+Reorganized README around corrected problem, all five committee-check sessions, engineering choices, bounded synthetic results, roles and reproducible verification. Existing observations/interval conditions and generated evidence block retained; no new field data or model change. Updated project review date and current functionality, preserving unverified boundaries. Editorial work assisted.

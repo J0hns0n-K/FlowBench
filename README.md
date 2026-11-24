@@ -4,20 +4,16 @@
 
 [![Verify research workbench](https://github.com/J0hns0n-K/FlowBench/actions/workflows/verify.yml/badge.svg)](https://github.com/J0hns0n-K/FlowBench/actions/workflows/verify.yml)
 
-FlowBench is a browser-native TypeScript workbench for investigating seated attendance verification. It connects a real operational problem with explicit process models, reproducible experiments and field reports. Its central question is whether attendance verification needs to block the start of study—and what happens to the people doing the checking when that dependency changes.
+FlowBench is a browser-native TypeScript research prototype for seated attendance verification. It models what happens when students start studying after seating while a committee member checks attendance separately. The design keeps **study-start dependencies, checking workload and the strength of a report's evidence** distinct.
 
-## The problem changed before the solution did
+The investigation began with an entrance-queue assumption. Junmo clarified that students enter freely, take assigned seats and are checked one class at a time; there was no entrance queue. The committee collectively chose to begin study after seating. Junmo performed checks and reported their timing, enquiries and context. These accounts redirected the engineering problem toward dependency structure and exception handling. [Decision history](docs/DECISIONS.md).
 
-The initial proposal assumed an entrance check-in queue. Follow-up accounts established that students entered freely, sat in assigned seats, and were checked one class at a time. There was no entrance queue to optimize. The investigation shifted to the sequence of seating, verification, reporting and study start.
+The current workbench compares anonymous hypothetical workflows, accounts for reported observations, and makes calculations reproducible. It runs locally without IoT hardware. Operational reports and software verification have separate evidence records.
 
-The student committee collectively decided to start study after seating and verify attendance separately. Junmo proposed trying vacant-seat exception checks in the current workflow, then personally performed trials, asking friends and same-grade students about late or out students. FlowBench now examines two distinct questions: **how soon non-checkers can begin studying**, and **how much time, follow-up and interruption verification still requires**.
-
-This progression—from correcting the premise to changing the dependency—is documented in the [decision register](docs/DECISIONS.md), rather than reconstructed from a favorable result.
-
-## Current evidence
+## Evidence from the actual procedure
 
 <!-- FLOWBENCH:CURRENT:START -->
-<!-- Evidence fingerprint: 25cddb02d68e75268924dfa4b4d7e6b979ba17b1e055458cc06a69534f9e840b -->
+<!-- Evidence fingerprint: 84dc8802afb581442bbe588d65b13b20351d9d20ecfa1960f894dd119509219e -->
 This series contains reports with both seating and checking durations, through the linked report received **2026-10-29**: **2** reports. Separate enquiry/checking-only observations are described below. Report dates are not independently confirmed observation dates.
 
 | Report | Seating | Attendance verification | Source |
@@ -33,65 +29,57 @@ Latest context: 6 students at the school cafe and 24 in a separate class, 30 dis
 Non-checkers reportedly began study after seating. Exact study-start latency and the checker's study start remain unknown. No missed-student result was supplied for the latest session. An independently audited error rate has not been established. [Full report](docs/SECOND_COMMITTEE_OBSERVATION_KO.md).
 <!-- FLOWBENCH:CURRENT:END -->
 
-The second report introduces a new experimental variable: **what the checker already knows**. Junmo already knew the cafe participants because he had authorized them; two grade-level enquiries addressed the separate class. The investigation now distinguishes seat occupancy, known reasons and unresolved exceptions. Whether prior information reduces checking work—and what it costs to obtain, share and maintain that information—needs comparison across sessions and rotating checkers. [Read the latest field report](docs/SECOND_COMMITTEE_OBSERVATION_KO.md).
+The two paired reports above sit within **five committee-check sessions**, plus the earlier peer-timed baseline. Three additional sessions preserve different measurement boundaries:
 
-A later, explicitly **different session** supplied enquiry intervals of 14 s and 13 s, followed by a whole checking duration of **103 s** and confirmation that Junmo did no other work while waiting for answers. If the reported enquiry intervals lie within that total without overlap, **27 s (26.21%)** belongs to those intervals and **76 s** remains outside them. The residual is not a separate measurement of scanning or recording, and reducing enquiries has not been shown to recover all 27 s. This [linked checking/enquiry record](docs/INQUIRY_TIMING_01_KO.md) has no seating duration; it remains separate from the two reports containing both seating and checking. The earlier 78 s belongs to another session.
+| Additional report received | Checking evidence | Interpretation and source |
+| --- | --- | --- |
+| 2026-10-29, separate enquiry-timed session | Reported total 103 s; questions 14 s + 13 s | Conditional residual 76 s is not a separately measured scanning interval. [Record](docs/INQUIRY_TIMING_01_KO.md) |
+| 2026-10-30, stage-by-stage session | Conditional checking sum 123 s; questions 40 s; recheck 25 s | Countdown/seating sum 41 s; full stage sum 164 s assumes consecutive, complete intervals. Recheck was an informal chart browse. [Record](docs/STAGE_TIMING_01_KO.md) |
+| 2026-10-31, separate stage session | Conditional checking sum 78 s; question 11 s; recheck 21 s | Preparation sum 60 s; full stage sum 138 s under the same interval assumption. Zero suspected seat changes was self-reported. [Record](docs/STAGE_TIMING_02_KO.md) |
 
-A stage-by-stage report received **2026-10-30**, explicitly confirmed as a **new, separate session**, adds countdown 10 s, seating/settling 31 s, scanning 58 s, enquiries 17 s and 23 s, and rechecking 25 s. If these durations form consecutive, complete intervals, they sum to **164 s**, including **123 s of checking** and **40 s of enquiries**. The earlier 103 s report remains unchanged. The stage sums are kept distinct from directly reported totals. These two enquiry-timed sessions each contain two questions, yet their enquiry totals differ (27 s versus 40 s); question count alone does not specify duration. The [stage report](docs/STAGE_TIMING_01_KO.md) makes rechecking an explicit task for further process analysis.
-
-Junmo clarified that the 25 s recheck was a rough browse of what he called a dormitory layout chart, intended to look for students sitting elsewhere. Whether any seat changes were found or attendance decisions corrected was not reported; the chart's relationship to chapel seating remains unspecified. This adds a concrete failure mode to investigate: seat occupancy and student presence can differ. The next observation will record aggregate recheck outcomes alongside duration; the informal browse is not an independent accuracy audit.
-
-The [next stage report, received **2026-10-31**](docs/STAGE_TIMING_02_KO.md), contains countdown 10 s, seating/settling 50 s, scanning 46 s, one enquiry of 11 s and rechecking 21 s. Conditional sums are **60 s preparation, 78 s checking and 138 s overall**. Checking is 45 s shorter than the preceding stage sum, while preparation is 19 s longer; scanning and rechecking also changed. Junmo reports **zero suspected seat-change cases**, which is not an audited zero-error result. There are now **five committee-check observation sessions**: two directly reported seating/checking totals, one checking/enquiry record and two stage reports, excluding the earlier peer baseline. The next design task is to specify what evidence can move an ambiguous vacant-seat case into a confirmed status; more timing reports alone will not define that behavior.
-
-Junmo reviewed the [three-path procedure](data/student-workflow-confirmation-2026-11-04.json) on 2026-11-04: skip asking when he already knows the destination through his own authorization; otherwise ask a peer, closing after a specific destination is accepted; seek a supervisor or another leader when uncertain. That review exposed an omission in the initial scenario model, which required one first enquiry for every case. The [v2 comparison](docs/INQUIRY_SCENARIOS_KO.md) now distinguishes **prior information, peer-report closure and follow-up needed**, with editable inputs, three-part outcome bars and JSON/CSV previews. Information source is retained; neither closure route establishes independently audited accuracy.
-
-The default hypothetical conditions each contain ten cases. Moving three cases from enquiry-based closure to prior information reduces first enquiries from ten to seven, and their assumed time from 100 to 70 seconds; four cases still need follow-up in each condition. **The cost of obtaining and sharing that information remains unknown**, as do follow-up work and whole verification time. This isolates the modeled first-enquiry difference without calling it a net saving. The full suite passes **83 tests**, including conserved workload under reallocation, all-prior cases, zero-weight unknowns, versioned exports and the confidently wrong-report counterexample. Student contributions are the reported workflow and review; code, defaults and tests are AI-assisted. Later-stage criteria and empirical validation remain open.
-
-![Prior information reduces hypothetical first enquiries while follow-up cases and unknown costs remain explicit](docs/images/2026-11-04-prior-information.png)
+These records motivate the model without calibrating a causal improvement rate. Two sessions each had two questions, but their enquiry totals differed: 27 s and 40 s. Question count alone does not determine duration. Prior authorization knowledge, scanning, rechecking and preparation also vary. Non-checkers reportedly started study after seating; exact start latency, checker interruption and independently audited error rates remain unknown.
 
 ## Engineering that makes the investigation inspectable
 
-The workbench separates three kinds of reasoning:
-
-| Component | Engineering purpose | Inspect it |
+| Component | Design choice and verification | Inspect it |
 | --- | --- | --- |
-| Deterministic FCFS and count/report workflows | Compare identical synthetic workloads with explicit task ordering, server ties and reporting bottlenecks. | [Engine](src/engine.ts) · [workflow model](docs/MODEL.md) |
-| Dependency graph with unknown durations | Compute earliest milestones in O(V+E). Unknown checking time propagates only through dependent paths; it never becomes zero. Role views keep the checker distinct from non-checkers. | [DAG scheduler](src/dependencies.ts) · [dependency contract](docs/DEPENDENCY_MODEL.md) |
-| Conditional enquiries and weighted scenarios | Apply student-described rules, preserve report provenance and unknown later work, compare answer distributions without asserting accuracy or causal savings. | [Policy](src/inquiry-policy.ts) · [scenario contract and browser checks](docs/INQUIRY_SCENARIOS_KO.md) |
-| Sequential enquiry traces | Replay supplied contact paths, distinguish first-rule closure from an unvalidated later stop, and preserve unknown duration through offsets while retaining a known subtotal. Later stopping criteria remain unconfirmed. | [Trace core](src/enquiry-trace.ts) · [editable browser panel and contract](docs/ENQUIRY_TRACE_KO.md) |
-| Field-report accounting | Validate provenance and intervals, preserve missing metadata, and calculate descriptive differences separately from simulated predictions. | [Accounting code](src/observed.ts) · [source records](data/) |
+| Deterministic scheduling | Stable ties, explicit reporting resources and identical paired workloads. Hand-calculated fixtures and no-overlap/conservation checks. | [FCFS engine](src/engine.ts) · [workflow contract](docs/MODEL.md) |
+| Dependency graph | O(V+E) milestone calculation. An unknown duration propagates through dependent paths while independent study-start paths can remain calculable. Checker/non-checker roles stay separate. | [Scheduler](src/dependencies.ts) · [contract](docs/DEPENDENCY_MODEL.md) |
+| Conditional enquiries | Prior-known cases can skip first enquiries. Workload is conserved across skipped, peer-report closure and follow-up outcomes; information costs remain unknown. | [Policy](src/inquiry-policy.ts) · [scenario contract](docs/INQUIRY_SCENARIOS_KO.md) |
+| Sequential contact traces | Reuse the first-peer rule; preserve later continue/stop/unrecorded dispositions as inputs. Unknown times propagate through offsets while known subtotal remains separate. | [Trace core](src/enquiry-trace.ts) · [editable browser panel](docs/ENQUIRY_TRACE_KO.md) |
+| Evidence and replay | Field accounting validates provenance and boundaries. Versioned synthetic JSON/CSV preserves inputs, rules and unknowns; recalculation reports inconsistent saved fields. | [Field accounting](src/observed.ts) · [replay](src/enquiry-trace-replay.ts) · [CSV](src/enquiry-trace-csv.ts) |
 
-The separate [two-answer playground](docs/REPORT_COMPARISON_KO.md) compares two explicit interpretation rules. Junmo selected the hypothetical pair 병원 / hospital: strict text comparison returns conflict, while a single declared hospital → 병원 alias produces matching labels. Both results remain visible, and v2 JSON/CSV records preserve raw/trimmed/alias-normalized values, the exact alias table, rule versions and source fingerprints. Unknown information takes priority over agreement; matching generic labels cannot identify the same physical hospital or verify attendance. The alias implementation, dual-result interface and tests are AI-assisted; the student’s example selection and guided helper changes retain separate attribution.
+The browser uses these same pure functions. Charts and tables distinguish a known interval, explicit zero and an unknown duration. A later contact marked as stopped retains unestablished stopping criteria and independent verification. JSON replay checks calculation consistency; a self-consistent edit to both inputs and outputs can pass, so it does not authenticate the source.
 
-An [executable limitation argument](docs/LABEL_COMPARISON_LIMITS_KO.md) holds the visible reports fixed while changing only invented physical-site relationships. Four constructed worlds produce two indistinguishable input pairs: matching labels alone cannot identify the same physical hospital. CI reproduces both witnesses and checks the saved evidence against the source fingerprint. These are post-implementation synthetic counterexamples, with empirical accuracy left unknown.
+![Synthetic contact durations: known 10 s and 7 s, unknown middle interval, unknown total](docs/images/2026-11-18-trace-duration.jpg)
 
-Pure functions are shared by the browser, tests and experiment runner. Verification covers hand-calculated fixtures, simultaneous events, conservation, invalid inputs, reproducible seeds, unknown propagation and adverse outcomes. JSON/CSV serializers retain synthetic inputs, raw events, assumptions and source versions; charts visualize the same calculations.
+The image is a synthetic demonstration. A known subtotal 17 s does not become the total when another interval is unknown.
 
-The [locked synthetic study](docs/EVALUATION.md) includes a favorable 268 s versus 78 s fixture **and** a reporting-dominated counterexample with only a 1.37% difference. Longer reporting times also reject the waiting-time hypothesis. These results expose the model's limits; they are separate from school observations.
+## Results that expose the model's limits
 
-## A focused contribution
+The [locked synthetic study](docs/EVALUATION.md) produces 268 s versus 78 s for a favorable six-group fixture, and only a 1.37% difference for a reporting-dominated counterexample. Longer reporting times reject the proposed waiting-time condition. These are conditional software experiments, separate from school observations.
 
-Browser simulation and queueing algorithms have established [prior work](docs/RELATED_WORK.md). FlowBench's project-specific investigation concerns the fit between an actual seated workflow, its dependencies and the evidence needed to evaluate a change. It keeps rejected premises, failed hypotheses and unresolved quantities visible alongside working software.
+In the [prior-information comparison](docs/INQUIRY_SCENARIOS_KO.md), both conditions contain ten hypothetical cases. Moving three cases to prior information reduces first enquiries from 10 to 7 and their assumed time from 100 to 70 s, while four cases still need follow-up. Acquisition/handoff costs and later work are unknown, so this is not a net saving estimate. The prior-information branch followed Junmo's review of the actual procedure.
 
-A graduate's recollection, relayed by Junmo, also identifies earlier local use of what was described as the same checking approach. The graduate recalled roughly 2–3 minutes **including seating**, with about 70–80 students; no recorded average or detailed protocol was supplied. This [local precedent](docs/LOCAL_PRECEDENT_KO.md) places the investigation in a history of practice. Junmo's contribution concerns current application, explicit modeling and validation; origination of the checking method is not established. The recalled whole-process range is kept separate from current verification-only timings.
+A separate [label/site identifiability argument](docs/LABEL_COMPARISON_LIMITS_KO.md) holds visible reports fixed across four invented worlds. Two identical-input groups admit both same-site and different-site truth. Junmo selected the translation example 병원 / hospital; strict text comparison and the declared alias yield different label results, but neither identifies the same physical hospital. These counterexamples were assistant-constructed after implementation and are not field-validation samples.
 
-The current prototype runs locally in the browser using anonymous group workloads and aggregate timing reports. Its analytical records exclude names, seat maps and individual attendance histories. This keeps the engineering question focused on process structure, verification effort and the quality of the evidence.
+Verification currently includes **83 unit tests**, two label/site limitation witnesses and [eight fixed enquiry traces](data/enquiry-trace-fixtures-v1.json) reproduced across core calculations, JSON replay and CSV. The fixed traces retain unknown and zero times, missing later decisions and prior-information skip. Saved evidence carries source revisions and content hashes and is checked without regeneration; a deliberately changed saved CSV was rejected. [Reproduction record](docs/REPRODUCTION_CHECK_KO.md).
 
-## People and responsibility
+## People, provenance and scope
 
-Junmo's reported contributions include explaining and correcting the real workflow, proposing its current trial, personally performing checks, supplying observations and seeking prior users' experience. The procedure decision belongs to the committee collectively; a peer supplied the earlier timing series, and a graduate's recalled prior use is credited separately.
+| Contributor | Documented role |
+| --- | --- |
+| Junmo | Corrected the operational premise, performed checks and supplied timing/context, described and reviewed first-contact rules, sought prior users' experience, and selected hypothetical examples. Added/reordered an unknown-answer condition with guidance and entered a supplied whitespace-helper example. |
+| Student committee, peer timer and graduate | The procedure change was a collective committee decision. A peer supplied the initial timing; a graduate recalled earlier local use of a similar checking method. |
+| Codex assistance | Mathematical formalization, main implementation, interfaces, formal counterexamples, tests, export/replay tooling and documentation. Guided student edits are recorded separately from independent work. |
 
-In a guided modeling exercise, Junmo supplied synthetic 120 s and 135 s cases and noticed that the more-question case would need quicker responses to finish sooner when scanning and recording costs stayed fixed. The [submitted reasoning and follow-up](docs/STUDENT_REASONING_01_KO.md) distinguish his calculations and observation from the assisted formal clarification and test implementation. This advances the model review from question count alone toward total enquiry duration.
+The [contribution ledger](docs/CONTRIBUTIONS.md) and [workbook](docs/STUDENT_WORKBOOK.md) link these roles to dated evidence. Junmo's guided reasoning about enquiry count versus response duration is preserved in the [submitted exercise](docs/STUDENT_REASONING_01_KO.md). Repository commit ownership follows the owner's account settings; the ledger records who actually performed each kind of work.
 
-In a [guided code extension](docs/STUDENT_WORKBOOK.md), Junmo added an explicit unknown-answer condition and reordered it after feedback showed that equality returned too early. The condition and corrected placement were saved by the student; the requirement, failing regression and diagnostic explanation were assistant-provided. A [separate synthetic comparison panel](docs/REPORT_COMPARISON_KO.md) now calls that helper, showing agreement, conflict or missing information with trimmed values and examples. The panel is assisted implementation; it neither changes the enquiry policy nor verifies real attendance.
+[Related research](docs/RELATED_WORK.md) and the [oral local precedent](docs/LOCAL_PRECEDENT_KO.md) bound the novelty claim. FlowBench's focus is the fit between this seated procedure, explicit dependencies and inspectable evidence. Origination of vacant-seat checking is not established. Other checkers' information access and workload, later stopping criteria and independently audited accuracy remain unverified. The prototype does not operate as a live attendance adjudication system.
 
-The initial model formalization, code, tests and documentation were produced with Codex assistance. The [contribution ledger](docs/CONTRIBUTIONS.md) distinguishes guided code changes from independent work, field execution and assisted implementation, with dated evidence for each.
+## Reproduce and review
 
-Junmo reports assigning other checks to the vice-president or female president and not being closely involved in their checking. Their information access, handoff method and timings remain unspecified; his own authorization knowledge is not transferred to them as an assumption. The [current project review](docs/PROJECT_STATUS_KO.md) brings together achieved functionality, field evidence, contributor roles and remaining validation boundaries.
-
-## Reproduce and follow the work
-
-Requires Node.js 24+ and pnpm 11.25.0.
+Requires Node.js 24+ and pinned dependencies. With pnpm 11.25.0:
 
 ```sh
 pnpm install --frozen-lockfile
@@ -99,8 +87,8 @@ pnpm verify
 pnpm dev
 ```
 
-Open http://127.0.0.1:4173/. `pnpm verify` (or `node --run verify` with dependencies installed) runs unit tests, overview freshness, typechecked build, label/site witnesses and saved enquiry JSON/CSV fixture checks, stopping at the first failure without regenerating saved experiments. `pnpm experiment` reproduces the synthetic study. GitHub Actions runs the tests, typechecked build, experiment, fixed enquiry JSON/CSV fixtures and overview freshness check. Browser export serializers are tested; actual browser download completion remains an open check in [issue #4](https://github.com/J0hns0n-K/FlowBench/issues/4). The workbench is a local prototype.
+With dependencies already installed, `node --run verify` runs the same five checks: unit tests, overview freshness, typechecked build, label/site witnesses and saved enquiry JSON/CSV fixtures. It stops at the first failure without regenerating saved experiments. Open http://127.0.0.1:4173/ for the local workbench. CI uses the same verifier and separately reproduces the original synthetic sensitivity study.
 
-See the [reproduction review](docs/REPRODUCTION_CHECK_KO.md) for the mobile JSON workflow and remaining validation boundaries.
+Start with the [current project review](docs/PROJECT_STATUS_KO.md), [reproduction commands and boundaries](docs/REPRODUCTION_CHECK_KO.md), or [document index](docs/INDEX.md). [Open issues](docs/ISSUES.md) retain the remaining validation work. JSON/CSV content and replay have been checked; actual browser file-download completion remains open in [#4](https://github.com/J0hns0n-K/FlowBench/issues/4).
 
-Explore the [research and development records](docs/INDEX.md), [validation protocol](docs/VALIDATION.md) and [open work](docs/ISSUES.md). [Conditional enquiry scenarios](https://github.com/J0hns0n-K/FlowBench/issues/8) record the first-contact comparison scope and its limits. The overview is maintained with the evidence using the [update protocol](docs/OVERVIEW_MAINTENANCE.md).
+The [overview maintenance protocol](docs/OVERVIEW_MAINTENANCE.md) ties this document to reviewed source evidence and engineering changes. New field reports require explicit review; synthetic fixtures do not add observation sessions.

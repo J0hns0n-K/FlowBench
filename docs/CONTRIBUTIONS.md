@@ -92,3 +92,5 @@ Codex implemented the synthetic trace state machine, runtime validation, known/u
 2026-11-20: Codex constructed eight post-implementation synthetic fixtures, implemented JSON/core/CSV reproduction and source-fingerprinted evidence, tested saved-CSV corruption rejection/restoration and connected CI. Existing83 tests/build passed. No new student code, independent benchmark/preregistration, field observation or empirical accuracy inferred.
 
 2026-11-20: Codex added fail-fast one-command verification and aligned CI/documentation. Five existing checks are orchestrated without regenerating saved experiments; no new model, student implementation or field evidence inferred.
+
+2026-11-24: Codex restructured README as a reviewable project overview, consolidating linked observations and current engineering/reproduction results while preserving the generated evidence block and contribution distinctions. This is assisted editorial review, not a new observation, student endorsement or software-model change.
