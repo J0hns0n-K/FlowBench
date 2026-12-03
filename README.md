@@ -13,7 +13,7 @@ The current workbench compares anonymous hypothetical workflows, accounts for re
 ## Evidence from the actual procedure
 
 <!-- FLOWBENCH:CURRENT:START -->
-<!-- Evidence fingerprint: 84dc8802afb581442bbe588d65b13b20351d9d20ecfa1960f894dd119509219e -->
+<!-- Evidence fingerprint: 498c1fa3f1d050643e44f620c44ccc8affa8c78a8a0010131e5abd75a5122a91 -->
 This series contains reports with both seating and checking durations, through the linked report received **2026-10-29**: **2** reports. Separate enquiry/checking-only observations are described below. Report dates are not independently confirmed observation dates.
 
 | Report | Seating | Attendance verification | Source |
@@ -63,7 +63,7 @@ In the [prior-information comparison](docs/INQUIRY_SCENARIOS_KO.md), both condit
 
 A separate [label/site identifiability argument](docs/LABEL_COMPARISON_LIMITS_KO.md) holds visible reports fixed across four invented worlds. Two identical-input groups admit both same-site and different-site truth. Junmo selected the translation example 병원 / hospital; strict text comparison and the declared alias yield different label results, but neither identifies the same physical hospital. These counterexamples were assistant-constructed after implementation and are not field-validation samples.
 
-Verification currently includes **83 unit tests**, two label/site limitation witnesses and [eight fixed enquiry traces](data/enquiry-trace-fixtures-v1.json) reproduced across core calculations, JSON replay and CSV. The fixed traces retain unknown and zero times, missing later decisions and prior-information skip. Saved evidence carries source revisions and content hashes and is checked without regeneration; a deliberately changed saved CSV was rejected. [Reproduction record](docs/REPRODUCTION_CHECK_KO.md).
+Verification currently includes **84 unit tests**, two label/site limitation witnesses and [eight fixed enquiry traces](data/enquiry-trace-fixtures-v1.json) reproduced across core calculations, JSON replay and CSV. The fixed traces retain unknown and zero times, missing later decisions and prior-information skip. Saved evidence carries source revisions and content hashes and is checked without regeneration; a deliberately changed saved CSV was rejected. [Reproduction record](docs/REPRODUCTION_CHECK_KO.md).
 
 ## People, provenance and scope
 
@@ -73,7 +73,7 @@ Verification currently includes **83 unit tests**, two label/site limitation wit
 | Student committee, peer timer and graduate | The procedure change was a collective committee decision. A peer supplied the initial timing; a graduate recalled earlier local use of a similar checking method. |
 | Codex assistance | Mathematical formalization, main implementation, interfaces, formal counterexamples, tests, export/replay tooling and documentation. Guided student edits are recorded separately from independent work. |
 
-The [contribution ledger](docs/CONTRIBUTIONS.md) and [workbook](docs/STUDENT_WORKBOOK.md) link these roles to dated evidence. Junmo's guided reasoning about enquiry count versus response duration is preserved in the [submitted exercise](docs/STUDENT_REASONING_01_KO.md). Repository commit ownership follows the owner's account settings; the ledger records who actually performed each kind of work.
+The [contribution ledger](docs/CONTRIBUTIONS.md) and [workbook](docs/STUDENT_WORKBOOK.md) link these roles to dated evidence. Junmo's guided reasoning about enquiry count versus response duration is preserved in the [submitted exercise](docs/STUDENT_REASONING_01_KO.md). Repository commit ownership follows the owner's account settings; the ledger records who actually performed each kind of work. In an assisted hypothetical design task, Junmo [selected closure on a leader report after an uncertain peer report](data/student-leader-closure-choice-2026-12-03.json). This specific disposition is recorded and checked across trace, JSON and CSV; it does not establish a general school policy.
 
 [Related research](docs/RELATED_WORK.md) and the [oral local precedent](docs/LOCAL_PRECEDENT_KO.md) bound the novelty claim. FlowBench's focus is the fit between this seated procedure, explicit dependencies and inspectable evidence. Origination of vacant-seat checking is not established. Other checkers' information access and workload, later stopping criteria and independently audited accuracy remain unverified. The prototype does not operate as a live attendance adjudication system.
 

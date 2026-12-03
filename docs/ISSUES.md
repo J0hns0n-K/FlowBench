@@ -33,6 +33,7 @@ Issue #9 adds the prior-information path confirmed during student workflow revie
 | [#21 Headless trace fixtures](https://github.com/J0hns0n-K/FlowBench/issues/21) | Reproduce8 synthetic core/JSON/CSV cases and source-fingerprinted saved evidence in CI. | Eight checks passed; corrupt saved CSV rejected then original restored; existing83 tests/build. Assisted post-implementation fixtures, no empirical accuracy |
 | [#22 One-command verification](https://github.com/J0hns0n-K/FlowBench/issues/22) | Orchestrate five existing checks, stop on failure, preserve saved evidence and align CI. | Unified runner and documented scope; no new model or empirical validation |
 | [#23 Project overview review](https://github.com/J0hns0n-K/FlowBench/issues/23) | Connect corrected problem, observed evidence, engineering, bounded results, roles and reproduction path in README. | Editorial review; generated evidence/source records preserved. No new model or observation |
+| [#24 Student-selected leader closure](https://github.com/J0hns0n-K/FlowBench/issues/24) | Preserve the selected hypothetical disposition and verify core/JSON/CSV agree without upgrading evidence or unknown times. | One cross-format acceptance case; full84 tests/verification passed. No global follow-up rule or UI change |
 
 Issue completion is scoped precisely. Completing a software issue does not close empirical validation or student attribution.
 

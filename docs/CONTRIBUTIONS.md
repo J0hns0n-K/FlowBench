@@ -94,3 +94,5 @@ Codex implemented the synthetic trace state machine, runtime validation, known/u
 2026-11-20: Codex added fail-fast one-command verification and aligned CI/documentation. Five existing checks are orchestrated without regenerating saved experiments; no new model, student implementation or field evidence inferred.
 
 2026-11-24: Codex restructured README as a reviewable project overview, consolidating linked observations and current engineering/reproduction results while preserving the generated evidence block and contribution distinctions. This is assisted editorial review, not a new observation, student endorsement or software-model change.
+
+2026-12-03: The user selected closure on the leader report for an assistant-posed hypothetical uncertain-peer hospital / leader classroom scenario. No reason, timing or general authority rule was supplied. Codex formalized this specific input/disposition and added one cross-format acceptance test through trace, JSON replay and CSV. It remains an unverified reported stop, not actual location/school-policy validation or independently student-authored implementation. Source: data/student-leader-closure-choice-2026-12-03.json.

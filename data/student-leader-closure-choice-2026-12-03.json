@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "sourceKind": "user-selected-hypothetical-design-choice",
+  "reportedOn": "2026-12-03",
+  "promptOrigin": "Assistant supplied an uncertain peer hospital report followed by a leader classroom report, with three possible next actions.",
+  "userStatementKo": "리더 제보로 문의 종료",
+  "userReasonKo": null,
+  "reportLabels": { "first": "병원", "second": "교실" },
+  "choice": "reported-stop-after-follow-up",
+  "input": {
+    "provenance": "synthetic",
+    "priorInformation": "none",
+    "contacts": [
+      { "id": "P1", "target": "peer", "specificDestinationReported": true, "uncertaintyReported": true, "enquiryDurationSec": null, "followUpDisposition": null },
+      { "id": "L1", "target": "leader", "specificDestinationReported": true, "uncertaintyReported": false, "enquiryDurationSec": null, "followUpDisposition": "reported-stop" }
+    ]
+  },
+  "expected": { "finalState": "reported-stop-after-follow-up", "closureBasis": "reported-follow-up-stop", "enquiryEnded": true, "contactCount": 2, "enquiryTotalSec": null, "knownEnquirySubtotalSec": 0, "unknownDurationCount": 2, "independentVerification": "not-established" },
+  "limitations": [
+    "The user selected one action for an assistant-supplied hypothetical scenario; no reason or general rule for all leader reports was provided.",
+    "The structured flags, trace input and acceptance verification are assistant formalization.",
+    "This does not establish actual school practice, official policy, true location, authorization or an independently verified attendance result.",
+    "No durations or new field observation were supplied. The existing trace model records the selected disposition without inferring a general follow-up stopping policy."
+  ]
+}

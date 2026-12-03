@@ -251,3 +251,7 @@ All5 stages passed locally. Intentionally mismatching the README fingerprint cau
 ### Project overview review — 2026-11-24
 
 Reorganized README around corrected problem, all five committee-check sessions, engineering choices, bounded synthetic results, roles and reproducible verification. Existing observations/interval conditions and generated evidence block retained; no new field data or model change. Updated project review date and current functionality, preserving unverified boundaries. Editorial work assisted.
+
+### User-selected hypothetical leader stop — 2026-12-03
+
+Recorded the selected action, with reason/times unprovided. Structured the uncertain peer hospital / leader classroom case using existing reported-stop semantics. Added one cross-format acceptance test for chosen closure, two unknown intervals, not-established verification and preservation of not-recorded behavior. Formalization/test assisted; no global policy, UI or empirical-data change.
