@@ -122,3 +122,9 @@ Verified10/null/7sec displays known bars100%/70% and an unscaled unknown marker,
 ### Trace CSV content previews — 2026-11-18
 
 Verified34 columns/summary+3 contacts for unknown-time example, one summary for skip, stale preview/format clearing and both buttons disabled after edits. JSON still yields null total/subtotal19 after first interval edit12. Mobile390/document375/preview313.6px, no overflow/warnings/errors; override reset. [Proof](images/2026-11-18-trace-csv-mobile.jpg). No physical download or CSV import.
+
+## Student-selected trace preset — 2026-12-09
+
+Local HTTP 200 and browser preset loading checked. The saved Dec 3 JSON produces P1→L1, reported-stop-after-follow-up, enquiryTotalSec null, unknownDurationCount 2 and independentVerification not-established in the JSON preview. Changing the later disposition to not-recorded clears the choice note, disables export and recalculates to unknown disposition. This is assisted browser QA, not student UAT or field validation. No mobile, network-failure simulation or actual download check was performed in this session.
+
+![Selected hypothetical trace](images/2026-12-09-student-choice.jpg)

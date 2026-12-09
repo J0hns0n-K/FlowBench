@@ -17,7 +17,9 @@ export function initializeEnquiryTrace(metadata:{sourceRevision:string|null;sour
     'reported-stop-after-follow-up':'후속 단계에서 종료했다고 기록','follow-up-disposition-unknown':'후속 종료 판단 미기록',
   };
   let record:TraceExportRecord|null=null;
+  let inputVersion=0;
   const invalidate=()=>{record=null;result.hidden=true;preview.value='';preview.hidden=true;show.disabled=true;
+    inputVersion++;get('trace-choice-note').textContent='';
     csv.disabled=true;get('trace-format-status').textContent='';
     get('trace-replay-status').textContent='';
     get('trace-error').hidden=true;get('trace-status').textContent='입력이 바뀌었습니다. 경로 계산을 눌러 주세요.';};
@@ -112,6 +114,25 @@ export function initializeEnquiryTrace(metadata:{sourceRevision:string|null;sour
     get(`trace-example-${id}`).addEventListener('click',()=>{prior.value='none';paint(contacts);execute();});
   }
   show.addEventListener('click',()=>{if(record){preview.value=JSON.stringify(record,null,2);preview.hidden=false;get('trace-format-status').textContent='JSON 기록 · 재계산해서 불러올 수 있습니다.';}});
+  get('trace-example-student').addEventListener('click',async()=>{
+    const version=++inputVersion;
+    get('trace-status').textContent='저장된 가상 선택 기록을 읽는 중입니다.';
+    try{
+      const response=await fetch('/data/student-leader-closure-choice-2026-12-03.json');
+      if(!response.ok)throw new Error('Choice unavailable');
+      const choice=await response.json();
+      if(choice.schemaVersion!==1||choice.sourceKind!=='user-selected-hypothetical-design-choice')throw new Error('Unsupported choice');
+      if(typeof choice.reportLabels?.first!=='string'||typeof choice.reportLabels?.second!=='string')throw new Error('Missing labels');
+      const run=evaluateEnquiryTrace(choice.input);
+      if(run.finalState!=='reported-stop-after-follow-up')throw new Error('Unexpected choice');
+      if(version!==inputVersion)return;
+      prior.value=run.input.priorInformation;paint(run.input.contacts);execute();
+      get('trace-choice-note').textContent=`학생이 선택한 가상 사례: 친구의 불확실한 ${choice.reportLabels.first} 제보 뒤, 리더의 ${choice.reportLabels.second} 제보로 문의 종료. 실제 위치 검증이나 모든 리더 답변에 적용되는 종료 규칙을 뜻하지 않습니다. 원본: data/student-leader-closure-choice-2026-12-03.json`;
+    }catch{
+      if(version!==inputVersion)return;
+      get('trace-status').textContent='선택 기록을 불러오지 못했습니다. 기존 입력은 유지했습니다.';
+    }
+  });
   csv.addEventListener('click',()=>{if(record){preview.value=enquiryTraceCsv(record);preview.hidden=false;get('trace-format-status').textContent='CSV 표 · 요약 1행과 문의별 행. 각 셀은 JSON 값이며 미확인은 null입니다. 불러오기는 JSON만 지원합니다.';}});
   const replayInput=get<HTMLTextAreaElement>('trace-replay-input'), replayStatus=get('trace-replay-status');
   replayInput.addEventListener('input',()=>{replayStatus.textContent='';});

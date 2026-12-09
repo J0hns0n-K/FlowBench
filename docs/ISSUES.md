@@ -35,6 +35,8 @@ Issue #9 adds the prior-information path confirmed during student workflow revie
 | [#23 Project overview review](https://github.com/J0hns0n-K/FlowBench/issues/23) | Connect corrected problem, observed evidence, engineering, bounded results, roles and reproduction path in README. | Editorial review; generated evidence/source records preserved. No new model or observation |
 | [#24 Student-selected leader closure](https://github.com/J0hns0n-K/FlowBench/issues/24) | Preserve the selected hypothetical disposition and verify core/JSON/CSV agree without upgrading evidence or unknown times. | One cross-format acceptance case; full84 tests/verification passed. No global follow-up rule or UI change |
 
+| [#25 Saved choice browser preset](https://github.com/J0hns0n-K/FlowBench/issues/25) | Load canonical hypothetical choice in UI; preserve unknown times and unverified closure. | Browser JSON/edit checks; assisted implementation, no new field evidence |
+
 Issue completion is scoped precisely. Completing a software issue does not close empirical validation or student attribution.
 
 Live issue state on GitHub is authoritative. Published artifacts were linked in issue comments and **#2, #3 and #5 were closed**. **#1, #4 and #6 remain open** for field evidence, download smoke verification and project-specific engineering contributions respectively. Closing #2 establishes a documented assisted research model, not student endorsement or empirical validity.

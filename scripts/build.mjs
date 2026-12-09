@@ -8,7 +8,7 @@ await mkdir('dist',{recursive:true});
 await Promise.all(['index.html','styles.css'].map(file=>copyFile(`public/${file}`,`dist/${file}`)));
 const overview=JSON.parse(await readFile('docs/overview-state.json','utf8'));
 if(!Array.isArray(overview.fieldReports)||!overview.fieldReports.length||overview.fieldReports.some(file=>typeof file!=='string'||!/^data\/[A-Za-z0-9_-]+\.json$/.test(file)))throw new Error('Invalid reviewed field-report index.');
-const dataFiles=[...new Set(['data/peer-timed-baseline-2026-10-27.json','data/decoupled-attendance-decision-2026-10-27.json',...overview.fieldReports])];
+const dataFiles=[...new Set(['data/peer-timed-baseline-2026-10-27.json','data/decoupled-attendance-decision-2026-10-27.json','data/student-leader-closure-choice-2026-12-03.json',...overview.fieldReports])];
 await mkdir('dist/data',{recursive:true});
 await Promise.all(dataFiles.map(file=>copyFile(file,`dist/${file}`)));
 await copyFile('docs/overview-state.json','dist/data/field-report-index.json');

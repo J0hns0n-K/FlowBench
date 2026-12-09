@@ -36,7 +36,8 @@
         <div id="trace-contacts" class="enquiry-inputs"></div>
         <div class="enquiry-actions"><button id="trace-add" type="button">문의 추가</button><button id="trace-remove" type="button">마지막 문의 삭제</button><button class="primary-button" type="submit">경로 계산</button></div>
       </form>
-      <div class="report-examples"><span>가상 예제</span><button id="trace-example-first" type="button">첫 친구 제보로 종료</button><button id="trace-example-missing" type="button">후속 판단 미기록</button><button id="trace-example-stopped" type="button">후속 종료 기록</button><button id="trace-example-unknown" type="button">시간 하나 미확인</button></div>
+      <div class="report-examples"><span>가상 예제</span><button id="trace-example-student" type="button">학생 선택: 리더 제보로 종료</button><button id="trace-example-first" type="button">첫 친구 제보로 종료</button><button id="trace-example-missing" type="button">후속 판단 미기록</button><button id="trace-example-stopped" type="button">후속 종료 기록</button><button id="trace-example-unknown" type="button">시간 하나 미확인</button></div>
+      <p id="trace-choice-note" class="field-note"></p>
       <p id="trace-status" class="field-note" role="status"></p><p id="trace-error" class="error" role="alert" hidden></p>
       <div id="trace-result" hidden aria-live="polite"><h3 id="trace-state"></h3><p id="trace-time" class="section-copy"></p><h4>가상 문의별 구간 길이</h4><div id="trace-duration-bars" role="list" aria-label="문의별 알려진 시간과 미확인 구간"></div><p id="trace-duration-note" class="field-note"></p><div class="table-wrap"><table><caption>문의 구간만 이어 붙인 가상 시간축</caption><thead><tr><th>문의</th><th>시작</th><th>종료</th><th>단계 후 상태</th></tr></thead><tbody id="trace-events"></tbody></table></div></div>
       <p class="field-note">후속 종료 기준·경로 타당성·독립 검증은 미확립입니다. 전체 출석 확인시간과 사전 정보 비용은 미확인입니다. 사람 찾기·문의 사이 공백·훑기·재확인은 합계에 포함하지 않습니다. 실제 출석을 판정하거나 연락하지 않습니다.</p>

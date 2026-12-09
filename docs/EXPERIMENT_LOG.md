@@ -255,3 +255,7 @@ Reorganized README around corrected problem, all five committee-check sessions, 
 ### User-selected hypothetical leader stop — 2026-12-03
 
 Recorded the selected action, with reason/times unprovided. Structured the uncertain peer hospital / leader classroom case using existing reported-stop semantics. Added one cross-format acceptance test for chosen closure, two unknown intervals, not-established verification and preservation of not-recorded behavior. Formalization/test assisted; no global policy, UI or empirical-data change.
+
+## 2026-12-09 — Saved design choice in browser
+
+Connected the Dec 3 hypothetical choice to a preset without changing the trace model or fixed eight-case experiment. Browser JSON and edited-disposition checks preserve unknown timing and unverified closure. No new empirical session, time reduction or accuracy result is added. Implementation/QA by Codex.
