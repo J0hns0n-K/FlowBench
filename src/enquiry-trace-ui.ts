@@ -1,6 +1,7 @@
 import { evaluateEnquiryTrace, MAX_TRACE_CONTACTS } from './enquiry-trace.ts';
 import { replayEnquiryTrace } from './enquiry-trace-replay.ts';
 import { enquiryTraceCsv } from './enquiry-trace-csv.ts';
+import { readStudentLeaderChoice } from './student-leader-choice.ts';
 import type { TraceExportRecord } from './enquiry-trace-csv.ts';
 import type { TraceContact, TraceState } from './enquiry-trace.ts';
 
@@ -120,11 +121,8 @@ export function initializeEnquiryTrace(metadata:{sourceRevision:string|null;sour
     try{
       const response=await fetch('/data/student-leader-closure-choice-2026-12-03.json');
       if(!response.ok)throw new Error('Choice unavailable');
-      const choice=await response.json();
-      if(choice.schemaVersion!==1||choice.sourceKind!=='user-selected-hypothetical-design-choice')throw new Error('Unsupported choice');
-      if(typeof choice.reportLabels?.first!=='string'||typeof choice.reportLabels?.second!=='string')throw new Error('Missing labels');
-      const run=evaluateEnquiryTrace(choice.input);
-      if(run.finalState!=='reported-stop-after-follow-up')throw new Error('Unexpected choice');
+      const choice=readStudentLeaderChoice(await response.json());
+      const {run}=choice;
       if(version!==inputVersion)return;
       prior.value=run.input.priorInformation;paint(run.input.contacts);execute();
       get('trace-choice-note').textContent=`학생이 선택한 가상 사례: 친구의 불확실한 ${choice.reportLabels.first} 제보 뒤, 리더의 ${choice.reportLabels.second} 제보로 문의 종료. 실제 위치 검증이나 모든 리더 답변에 적용되는 종료 규칙을 뜻하지 않습니다. 원본: data/student-leader-closure-choice-2026-12-03.json`;

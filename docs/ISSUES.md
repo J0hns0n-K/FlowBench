@@ -37,6 +37,8 @@ Issue #9 adds the prior-information path confirmed during student workflow revie
 
 | [#25 Saved choice browser preset](https://github.com/J0hns0n-K/FlowBench/issues/25) | Load canonical hypothetical choice in UI; preserve unknown times and unverified closure. | Browser JSON/edit checks; assisted implementation, no new field evidence |
 
+| [#26 Saved-choice attribution validation](https://github.com/J0hns0n-K/FlowBench/issues/26) | Reject other stopped traces and changed evidence before applying the student-choice note. | Three automated regression tests; no new field evidence or browser QA |
+
 Issue completion is scoped precisely. Completing a software issue does not close empirical validation or student attribution.
 
 Live issue state on GitHub is authoritative. Published artifacts were linked in issue comments and **#2, #3 and #5 were closed**. **#1, #4 and #6 remain open** for field evidence, download smoke verification and project-specific engineering contributions respectively. Closing #2 establishes a documented assisted research model, not student endorsement or empirical validity.

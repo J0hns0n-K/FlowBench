@@ -13,7 +13,7 @@ The current workbench compares anonymous hypothetical workflows, accounts for re
 ## Evidence from the actual procedure
 
 <!-- FLOWBENCH:CURRENT:START -->
-<!-- Evidence fingerprint: fa56c1ad835805315709caa45a39d6331cf701f28a0affdc84d8ca5a92095501 -->
+<!-- Evidence fingerprint: d1706d99994de6f2f6a20feb9b55f9fa9ad2ebc3c29111864afb8ad6751bb24e -->
 This series contains reports with both seating and checking durations, through the linked report received **2026-10-29**: **2** reports. Separate enquiry/checking-only observations are described below. Report dates are not independently confirmed observation dates.
 
 | Report | Seating | Attendance verification | Source |
@@ -63,7 +63,7 @@ In the [prior-information comparison](docs/INQUIRY_SCENARIOS_KO.md), both condit
 
 A separate [label/site identifiability argument](docs/LABEL_COMPARISON_LIMITS_KO.md) holds visible reports fixed across four invented worlds. Two identical-input groups admit both same-site and different-site truth. Junmo selected the translation example 병원 / hospital; strict text comparison and the declared alias yield different label results, but neither identifies the same physical hospital. These counterexamples were assistant-constructed after implementation and are not field-validation samples.
 
-Verification currently includes **84 unit tests**, two label/site limitation witnesses and [eight fixed enquiry traces](data/enquiry-trace-fixtures-v1.json) reproduced across core calculations, JSON replay and CSV. The fixed traces retain unknown and zero times, missing later decisions and prior-information skip. Saved evidence carries source revisions and content hashes and is checked without regeneration; a deliberately changed saved CSV was rejected. [Reproduction record](docs/REPRODUCTION_CHECK_KO.md).
+Verification currently includes **87 unit tests**, two label/site limitation witnesses and [eight fixed enquiry traces](data/enquiry-trace-fixtures-v1.json) reproduced across core calculations, JSON replay and CSV. The fixed traces retain unknown and zero times, missing later decisions and prior-information skip. Saved evidence carries source revisions and content hashes and is checked without regeneration; a deliberately changed saved CSV was rejected. [Reproduction record](docs/REPRODUCTION_CHECK_KO.md).
 
 ## People, provenance and scope
 

@@ -259,3 +259,7 @@ Recorded the selected action, with reason/times unprovided. Structured the uncer
 ## 2026-12-09 — Saved design choice in browser
 
 Connected the Dec 3 hypothetical choice to a preset without changing the trace model or fixed eight-case experiment. Browser JSON and edited-disposition checks preserve unknown timing and unverified closure. No new empirical session, time reduction or accuracy result is added. Implementation/QA by Codex.
+
+## 2026-12-10 — Saved-choice attribution regression
+
+The original loader checked final state only; alternative valid reported-stop traces could receive the specific student-choice note. A dedicated reader now checks the recorded case and evidence bounds before import. Three regression tests added. No general trace-model changes, fixed-evidence regeneration or empirical measurements. No new browser QA in this session.
